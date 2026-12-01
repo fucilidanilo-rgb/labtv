@@ -5,6 +5,16 @@
 
 Il progetto è stato sviluppato come portfolio personale per dimostrare competenze pratiche in **Angular, TypeScript, Java, Spring Boot, API REST, autenticazione JWT e database relazionali**.
 
+## LABTV Cine-assistente AI
+
+Il cine-assistente di LABTV permette di cercare film in italiano con richieste in linguaggio naturale. È disponibile nel profilo locale del branch AI.
+
+- **Python e FastAPI** interpretano i criteri della richiesta e recuperano film verificabili dal catalogo **TMDB**.
+- **Ollama** esegue in locale gli embedding di `nomic-embed-text` per confrontare semanticamente la domanda con le trame. **Qwen 2.5** riordina i candidati pertinenti.
+- Ogni consiglio include una breve motivazione e un collegamento alla scheda del film.
+
+[Esplora il branch feature/ai-cinema e le istruzioni per la demo locale](https://github.com/fucilidanilo-rgb/labtv/tree/feature/ai-cinema)
+
 ## 🌐 Live Demo
 
 **Frontend:** https://labtv-omega.vercel.app/
