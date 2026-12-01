@@ -5,10 +5,13 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:demo": "ng serve --configuration ai-local --host 127.0.0.1",
+    "start:tmdb": "node --env-file-if-exists=.env scripts/tmdb-server.mjs",
     "prebuild": "node scripts/generate-environment.mjs",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:cinema": "ng test --watch=false --ts-config=tsconfig.cinema.spec.json --include=src/app/components/cinema/cinema.spec.ts",
     "json-server": "json-server --watch db.json --port 3000"
   },
   "prettier": {

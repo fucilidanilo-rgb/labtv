@@ -15,11 +15,12 @@ import { MoviesService } from '../../services/movies';
 import { AuthService } from '../../services/auth';
 import { Movie } from '../../models/movie';
 import { environment } from '../../../environments/environment';
+import { Cinema } from '../../components/cinema/cinema';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, Cinema],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
@@ -29,6 +30,7 @@ export class Home implements OnInit, OnDestroy {
   private cdr = inject(ChangeDetectorRef);
 
   public authService = inject(AuthService);
+  readonly cinemaEnabled = 'cinemaEnabled' in environment && environment.cinemaEnabled === true;
 
   movies: Movie[] = [];
   purchasedMovies: any[] = [];

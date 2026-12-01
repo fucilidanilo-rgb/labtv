@@ -1,0 +1,135 @@
+<ng-template #mascot let-intro="intro">
+  <svg [class.chat-mascot]="intro" [class.chat-mascot-inline]="!intro" viewBox="0 0 128 120" width="128" height="120" aria-hidden="true" focusable="false">
+    <ellipse cx="63" cy="111" rx="50" ry="5" fill="#0b0f1a" opacity=".65"/>
+    <g stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Tuta e guanto alzato -->
+      <path d="M46 84v18c0 4 3 6 8 6h7V91m9-7v24h8c5 0 8-2 8-6V84" fill="#152b42"/>
+      <path class="mascot-wave" d="M48 71 35 61l-7-13c-3-5-10-2-9 3l6 18 18 15" fill="#233d58"/>
+      <path d="M52 66h22c8 0 14 5 14 14v10a7 7 0 0 1-7 7H48a7 7 0 0 1-7-7V80c0-8 4-14 11-14Z" fill="#203c57"/>
+      <path d="M47 87h34M58 71v13h17V71" fill="none" opacity=".65"/>
+      <circle cx="66" cy="78" r="2" fill="#00a8ff" stroke="none"/>
+      <!-- Casco e riflessi della visiera -->
+      <circle cx="64" cy="43" r="27" fill="#132b42"/>
+      <circle cx="64" cy="43" r="21" fill="#7dd3fc" fill-opacity=".15"/>
+      <path d="M49 40a16 16 0 0 1 15-12m11 3 4 4" fill="none" stroke="#d8f3ff" opacity=".85"/>
+      <path d="M58 47h1m10 0h1m-9 7q3 3 6 0" fill="none" stroke="#d8f3ff" stroke-width="2.5"/>
+      <!-- TV portatile -->
+      <path d="m98 71 5-6 5 6" fill="none"/>
+      <rect x="87" y="71" width="33" height="25" rx="6" fill="#10243a"/>
+      <rect class="mascot-glow" x="89" y="73" width="28" height="20" rx="5" fill="none" stroke="#38bdf8" stroke-width="3"/>
+      <rect class="mascot-screen" x="91" y="75" width="24" height="16" rx="3" fill="#00a8ff" stroke="none"/>
+      <path d="m101 79 6 4-6 4Z" fill="#ecfaff" stroke="none"/>
+    </g>
+    <path d="M19 32h8m-4-4v8m80-10h8m-4-4v8" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</ng-template>
+
+<section class="cinema-section" aria-labelledby="daily-heading">
+  <div class="section-heading">
+    <h2 id="daily-heading">I 3 film del giorno</h2>
+    <div class="chat-launch">
+      <button type="button" class="primary" aria-controls="cinema-chat"
+        [attr.aria-expanded]="chatOpen()" [attr.aria-busy]="introVisible()" (click)="toggleChat()">
+        {{ chatOpen() ? 'Chiudi assistente' : 'Chiedi al cine-assistente' }}
+      </button>
+      @if (introVisible()) {
+        <ng-container *ngTemplateOutlet="mascot; context: { intro: true }" />
+      }
+    </div>
+  </div>
+
+  <section id="cinema-chat" class="chat" [hidden]="!chatOpen()" aria-labelledby="chat-heading">
+    <h3 id="chat-heading">Cine-assistente LABTV</h3>
+    <p>Scegli un genere per vedere tre film o descrivi il film che hai voglia di vedere.</p>
+    <div class="genres" role="group" aria-label="Generi cinematografici">
+      @for (genre of genres; track genre) {
+        <button type="button" class="genre" [attr.aria-pressed]="selectedGenre() === genre"
+          (click)="selectGenre(genre)">{{ genre }}</button>
+      }
+    </div>
+
+    <div class="conversation" role="log" aria-label="Conversazione" aria-live="polite">
+      @if (latestRequest(); as request) {
+        <p class="user-message">{{ request }}</p>
+        @if (latestReply(); as reply) {
+          <p>{{ reply.message }}</p>
+          @if (reply.movies.length) {
+            <ul class="recommendations">
+              @for (movie of reply.movies; track movie.id) {
+                <li class="recommendation-card">
+                  <div class="recommendation-poster" aria-hidden="true">
+                    @if (movie.poster_path) {
+                      <img [src]="imageBaseUrl + movie.poster_path" alt="" width="160" height="240"
+                        loading="lazy" decoding="async">
+                    }
+                  </div>
+                  <div class="recommendation-content">
+                    <a class="recommendation-title" [routerLink]="['/movie', movie.id]">
+                      {{ movie.title }}
+                      @if (movie.release_date) { <span class="recommendation-year">({{ movie.release_date | date:'yyyy' }})</span> }
+                    </a>
+                    @if (movie.reason) { <p class="recommendation-reason">{{ movie.reason }}</p> }
+                    @if (movie.overview) { <p class="recommendation-overview">{{ movie.overview }}</p> }
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+        }
+      }
+      @if (chatBusy()) {
+        <p class="chat-loading" role="status">
+          <span class="chat-spinner" aria-hidden="true"></span>
+          Sto cercando i film perfetti per te...
+        </p>
+      }
+      @if (chatError()) {
+        <p role="status">Assistente temporaneamente indisponibile. Puoi riprovare o usare la ricerca.</p>
+      }
+    </div>
+    <form class="chat-composer" [class.has-draft]="message.trim()" [class.is-searching]="chatBusy()"
+      (ngSubmit)="send()">
+      <p class="chat-bubble">Che film hai voglia di vedere?</p>
+      <ng-container *ngTemplateOutlet="mascot; context: { intro: false }" />
+      <div class="chat-query">
+        <label for="cinema-search">Consigliami un film:</label>
+        <div class="chat-controls">
+          <input id="cinema-search" name="message" [(ngModel)]="message" maxlength="500"
+            [placeholder]="searchPlaceholder()"
+            (focus)="composerFocused.set(true)" (blur)="composerFocused.set(false)">
+          <button class="primary" type="submit" [disabled]="!message.trim()">Invia</button>
+        </div>
+      </div>
+      <ul class="chat-examples" aria-label="Esempi di ricerca">
+        @for (example of searchExamples; track example) {
+          <li>{{ example }}</li>
+        }
+      </ul>
+    </form>
+  </section>
+
+  @if (daily(); as selection) {
+    <div class="daily-grid">
+      @for (movie of selection.movies; track movie.id) {
+        <article class="daily-film">
+          <a class="daily-poster" [routerLink]="['/movie', movie.id]" [attr.aria-label]="'Dettagli di ' + movie.title">
+            <img [src]="imageBaseUrl + movie.poster_path" alt="" width="160" height="240" loading="lazy">
+          </a>
+          <div class="daily-content">
+            <h3><a [routerLink]="['/movie', movie.id]">{{ movie.title }}</a></h3>
+            <p class="daily-overview">{{ movie.overview }}</p>
+            <a class="daily-details" [routerLink]="['/movie', movie.id]" [attr.aria-label]="'Scopri il film: ' + movie.title">
+              Scopri il film <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  } @else if (dailyError()) {
+    <p role="status">Film del giorno temporaneamente indisponibili.
+      <button class="genre" type="button" (click)="refreshDaily()">Riprova</button>
+    </p>
+  } @else {
+    <p role="status">Caricamento della selezione…</p>
+  }
+</section>

@@ -1,6 +1,6 @@
 
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 
 import { environment } from '../../environments/environment';
@@ -25,6 +25,14 @@ export class MoviesService {
   private readonly acquistiUrl =
     `${environment.springBootUrl}/acquisti`;
 
+  private tmdbParams(values: Record<string, string> = {}): HttpParams {
+    let params = new HttpParams({ fromObject: values });
+    if (environment.tmdbApiKey) {
+      params = params.set('api_key', environment.tmdbApiKey);
+    }
+    return params;
+  }
+
   // =====================================
   // TMDB - CATALOGO FILM
   // =====================================
@@ -32,8 +40,8 @@ export class MoviesService {
   getMovies(): Observable<Movie[]> {
     return this.http
       .get<{ results: Movie[] }>(
-        `${environment.tmdbBaseUrl}/discover/movie` +
-        `?api_key=${environment.tmdbApiKey}`
+        `${environment.tmdbBaseUrl}/discover/movie`,
+        { params: this.tmdbParams() }
       )
       .pipe(map((response) => response.results));
   }
@@ -45,9 +53,8 @@ export class MoviesService {
   searchMovies(query: string): Observable<Movie[]> {
     return this.http
       .get<{ results: Movie[] }>(
-        `${environment.tmdbBaseUrl}/search/movie` +
-        `?api_key=${environment.tmdbApiKey}` +
-        `&query=${encodeURIComponent(query)}`
+        `${environment.tmdbBaseUrl}/search/movie`,
+        { params: this.tmdbParams({ query }) }
       )
       .pipe(map((response) => response.results));
   }
@@ -58,9 +65,8 @@ export class MoviesService {
 
   getMovieDetails(id: number): Observable<any> {
     return this.http.get<any>(
-      `${environment.tmdbBaseUrl}/movie/${id}` +
-      `?api_key=${environment.tmdbApiKey}` +
-      `&language=it-IT`
+      `${environment.tmdbBaseUrl}/movie/${id}`,
+      { params: this.tmdbParams({ language: 'it-IT' }) }
     );
   }
 
@@ -70,9 +76,8 @@ export class MoviesService {
 
   getMovieVideos(id: number): Observable<any> {
     return this.http.get<any>(
-      `${environment.tmdbBaseUrl}/movie/${id}/videos` +
-      `?api_key=${environment.tmdbApiKey}` +
-      `&language=it-IT`
+      `${environment.tmdbBaseUrl}/movie/${id}/videos`,
+      { params: this.tmdbParams({ language: 'it-IT' }) }
     );
   }
 
@@ -82,9 +87,8 @@ export class MoviesService {
 
   getMovieCredits(id: number): Observable<any> {
     return this.http.get<any>(
-      `${environment.tmdbBaseUrl}/movie/${id}/credits` +
-      `?api_key=${environment.tmdbApiKey}` +
-      `&language=it-IT`
+      `${environment.tmdbBaseUrl}/movie/${id}/credits`,
+      { params: this.tmdbParams({ language: 'it-IT' }) }
     );
   }
 

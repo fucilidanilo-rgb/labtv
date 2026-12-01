@@ -1,348 +1,200 @@
-
 <div class="project-page">
 
-  <!-- PRESENTAZIONE PROGETTO -->
   <section class="project-hero">
-
-    <span class="project-badge">
-      PROGETTO PORTFOLIO FULL STACK
-    </span>
-
+    <span class="project-badge">PROGETTO PORTFOLIO FULL STACK</span>
     <h1>LABTV — Il mio progetto Full Stack 🎬</h1>
-
     <p class="project-subtitle">
-      Una piattaforma dedicata al cinema,
-      sviluppata con Angular, Spring Boot
-      e PostgreSQL.
+      Una piattaforma cinematografica con Angular, Spring Boot e Neon PostgreSQL.
     </p>
-
     <p class="project-description">
-      LABTV è un'applicazione web Full Stack
-      sviluppata come progetto portfolio per mettere
-      in pratica le mie competenze nella programmazione
-      frontend e backend.
-
-      L'applicazione consente di esplorare un catalogo
-      di film, effettuare ricerche, visualizzare
-      informazioni dettagliate e gestire una libreria
-      personale attraverso acquisti e restituzioni
-      simulate.
-
-      Il progetto integra autenticazione JWT,
-      API REST, persistenza dei dati e distribuzione
-      su servizi cloud.
+      LABTV permette di scoprire film, consultare schede e trailer e gestire una libreria personale
+      con acquisti e restituzioni simulati. Il profilo locale aggiunge un cine-assistente in italiano
+      con ricerca in linguaggio naturale e selezioni giornaliere dal catalogo TMDB.
     </p>
-
     <div class="project-actions">
-
-      <a
-        href="https://github.com/fucilidanilo-rgb/labtv"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="project-button primary">
-        Codice Frontend ↗
-      </a>
-
-      <a
-        href="https://github.com/fucilidanilo-rgb/labtv-backend"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="project-button secondary">
-        Codice Backend ↗
-      </a>
-
+      <a href="https://github.com/fucilidanilo-rgb/labtv" target="_blank" rel="noopener noreferrer"
+        class="project-button primary">Codice Frontend e AI ↗</a>
+      <a href="https://github.com/fucilidanilo-rgb/labtv-backend" target="_blank" rel="noopener noreferrer"
+        class="project-button secondary">Codice Backend Java ↗</a>
     </div>
-
   </section>
 
-  <!-- ARCHITETTURA -->
   <section class="project-section">
-
-    <h2>Architettura del sistema</h2>
-
+    <h2>Architettura della demo online</h2>
     <p class="section-description">
-      LABTV utilizza un'architettura a livelli
-      che separa l'interfaccia utente, la logica
-      applicativa e la gestione dei dati.
+      Angular comunica con Spring Boot tramite API REST. Il backend Java valida i JWT e gestisce
+      login, libreria, acquisti e restituzioni.
     </p>
-
     <div class="architecture">
-
       <div class="architecture-card">
-        <span class="architecture-icon">🖥️</span>
+        <span class="architecture-icon" aria-hidden="true">🖥️</span>
         <h3>Angular 21</h3>
-        <p>Interfaccia frontend</p>
+        <p>Interfaccia TypeScript</p>
         <span>Vercel</span>
       </div>
-
-      <div class="architecture-arrow">→</div>
-
+      <div class="architecture-arrow" aria-hidden="true">→</div>
       <div class="architecture-card">
-        <span class="architecture-icon">⚙️</span>
+        <span class="architecture-icon" aria-hidden="true">⚙️</span>
         <h3>Spring Boot</h3>
-        <p>API REST e sicurezza</p>
+        <p>API REST in un container Docker</p>
         <span>Render</span>
       </div>
-
-      <div class="architecture-arrow">→</div>
-
+      <div class="architecture-arrow" aria-hidden="true">→</div>
       <div class="architecture-card">
-        <span class="architecture-icon">🗄️</span>
+        <span class="architecture-icon" aria-hidden="true">🗄️</span>
         <h3>PostgreSQL</h3>
-        <p>Persistenza dei dati</p>
+        <p>Persistenza tramite JPA e Hibernate</p>
         <span>Neon</span>
       </div>
-
     </div>
-
     <p class="architecture-note">
-      Il frontend Angular comunica con il backend
-      Spring Boot tramite richieste HTTP alle API REST.
-
-      Il backend gestisce autenticazione, acquisti e
-      restituzioni, utilizzando PostgreSQL su Neon
-      per la persistenza dei dati.
-
-      Le informazioni sui film vengono recuperate
-      tramite l'API esterna TMDB.
+      TMDB fornisce il catalogo, la ricerca per titolo, le locandine e i dati su cast e trailer.
+      Le operazioni sulla libreria vengono invece registrate dal backend Spring Boot nel database Neon.
     </p>
-
   </section>
 
-  <!-- TECNOLOGIE -->
   <section class="project-section">
-
     <h2>Tecnologie utilizzate</h2>
-
     <div class="tech-grid">
-
       <div class="tech-card">
         <h3>Frontend</h3>
-
         <div class="tech-tags">
-          <span>Angular 21</span>
-          <span>TypeScript</span>
-          <span>HTML5</span>
-          <span>CSS3</span>
-          <span>RxJS</span>
+          <span>Angular 21</span><span>TypeScript</span><span>RxJS</span><span>HTML5</span><span>CSS3</span>
         </div>
       </div>
-
       <div class="tech-card">
-        <h3>Backend</h3>
-
+        <h3>Backend e infrastruttura</h3>
         <div class="tech-tags">
-          <span>Java 21</span>
-          <span>Spring Boot 4.1.1</span>
-          <span>REST API</span>
-          <span>Spring Security</span>
-          <span>JWT</span>
-          <span>BCrypt</span>
+          <span>Java 21</span><span>Spring Boot 4.1.1</span><span>Spring Security</span><span>JWT</span>
+          <span>BCrypt</span><span>Neon PostgreSQL</span><span>Docker</span><span>Render</span><span>Vercel</span>
         </div>
       </div>
-
       <div class="tech-card">
-        <h3>Database e infrastruttura</h3>
-
+        <h3>AI locale e catalogo</h3>
         <div class="tech-tags">
-          <span>PostgreSQL</span>
-          <span>Neon</span>
-          <span>JPA / Hibernate</span>
-          <span>Docker</span>
-          <span>Render</span>
-          <span>Vercel</span>
+          <span>Python 3.12</span><span>FastAPI</span><span>Ollama</span><span>Qwen 2.5</span>
+          <span>Node.js</span><span>TMDB</span>
         </div>
       </div>
-
     </div>
-
   </section>
 
-  <!-- FUNZIONALITÀ -->
   <section class="project-section">
-
-    <h2>Funzionalità principali</h2>
-
+    <h2>Funzionalità della demo pubblica</h2>
     <div class="features-grid">
-
       <div class="feature-card">
-
-        <span class="feature-icon">🎞️</span>
-
-        <h3>Catalogo e ricerca film</h3>
-
-        <p>
-          Consultazione del catalogo cinematografico,
-          ricerca per titolo e visualizzazione
-          delle informazioni dettagliate dei film
-          attraverso l'integrazione con TMDB.
-        </p>
-
+        <span class="feature-icon" aria-hidden="true">🎞️</span>
+        <h3>Catalogo e schede film</h3>
+        <p>Ricerca per titolo e schede con trama, locandina, cast e trailer quando disponibili su TMDB.</p>
       </div>
-
       <div class="feature-card">
-
-        <span class="feature-icon">🔐</span>
-
-        <h3>Autenticazione sicura</h3>
-
-        <p>
-          Sistema di login basato su JWT,
-          gestione delle autorizzazioni con
-          Spring Security e protezione delle
-          password tramite hashing BCrypt.
-        </p>
-
+        <span class="feature-icon" aria-hidden="true">🔐</span>
+        <h3>Login e accesso alla libreria</h3>
+        <p>Spring Security valida i JWT e protegge gli endpoint della libreria. Le password sono protette con BCrypt.</p>
       </div>
-
       <div class="feature-card">
-
-        <span class="feature-icon">🛒</span>
-
+        <span class="feature-icon" aria-hidden="true">🛒</span>
         <h3>Acquisti simulati</h3>
-
-        <p>
-          Possibilità di aggiungere film alla
-          propria libreria tramite operazioni
-          gestite dal backend e registrate
-          nel database PostgreSQL.
-
-          Non vengono effettuati pagamenti reali.
-        </p>
-
+        <p>I film si aggiungono alla libreria personale con un'operazione simulata, registrata in PostgreSQL.</p>
       </div>
-
       <div class="feature-card">
-
-        <span class="feature-icon">↩️</span>
-
-        <h3>Restituzione dei film</h3>
-
-        <p>
-          Gestione delle restituzioni dei film
-          precedentemente acquistati, con
-          aggiornamento della libreria e
-          sincronizzazione dei dati con il backend.
-        </p>
-
+        <span class="feature-icon" aria-hidden="true">↩️</span>
+        <h3>Restituzioni</h3>
+        <p>La restituzione rimuove il film dalla libreria dell'account e aggiorna lo stato nel frontend.</p>
       </div>
-
     </div>
-
   </section>
 
-  <!-- SICUREZZA -->
+  <section class="project-section">
+    <h2>Cine-assistente nel profilo locale</h2>
+    <p class="section-description">
+      Nel profilo Angular <code>ai-local</code>, la chat chiama FastAPI, che recupera film verificabili
+      tramite il proxy TMDB e usa Ollama sul computer. Spring Boot continua a gestire login e libreria.
+    </p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true">💬</span>
+        <h3>Ricerca in linguaggio naturale</h3>
+        <p>
+          Le richieste in italiano possono combinare quantità, genere, periodo di uscita, temi riconosciuti,
+          attori e registi presenti nei crediti TMDB. La chat restituisce fino a dieci film con motivazione e
+          link alla scheda. Il risultato dipende dai dati disponibili e dai criteri riconosciuti.
+        </p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true">🎯</span>
+        <h3>Trame, keyword e ranking</h3>
+        <p>
+          FastAPI filtra i candidati TMDB. Gli embeddings confrontano domanda e trame, quindi
+          Qwen 2.5 0.5B riordina i candidati, anche nelle richieste su film simili. Se Ollama
+          non risponde, la chat usa i risultati TMDB che rispettano i criteri disponibili.
+        </p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true">📅</span>
+        <h3>Tre film del giorno e categorie</h3>
+        <p>
+          La Home e le dodici categorie ruotano secondo Europe/Rome. Il proxy riusa la terna durante la
+          giornata, la salva in una cache locale e tiene separati i titoli della Home da quelli delle categorie.
+          Catalogo e film del giorno restano accessibili anche con FastAPI spento.
+        </p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true">🧑‍🚀</span>
+        <h3>Mascotte, spinner e risultati</h3>
+        <p>
+          L'astronauta SVG saluta all'apertura e si muove durante la digitazione. La TV si illumina
+          durante la ricerca, insieme allo spinner azzurro. I risultati mostrano locandina, titolo,
+          anno e motivazione in card responsive.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="project-section security-section">
-
-    <h2>Sicurezza e struttura backend</h2>
-
+    <h2>Sicurezza e separazione dei servizi</h2>
     <p>
-      Il backend è sviluppato in Java con
-      Spring Boot e segue un'architettura
-      organizzata in Controller, Service
-      e Repository.
-
-      Questa separazione permette di mantenere
-      distinti gli endpoint REST, la logica
-      applicativa e l'accesso ai dati.
+      Il backend Java separa controller, servizi e repository. Spring Security ricava l'identità
+      dal JWT e limita gli acquisti e le restituzioni alla libreria dell'utente autenticato.
+      Angular invia il token alle chiamate Spring Boot.
     </p>
-
     <p>
-      L'autenticazione viene gestita tramite
-      Spring Security e token JWT.
-
-      Le password degli utenti vengono protette
-      utilizzando BCrypt, mentre JPA e Hibernate
-      gestiscono la persistenza nel database
-      PostgreSQL ospitato su Neon.
+      Nel profilo AI locale, il proxy Node.js usa la chiave TMDB lato server. FastAPI passa a Ollama
+      la richiesta e i candidati cinematografici. Il servizio AI opera senza accedere al database
+      della libreria o ai token di autenticazione.
     </p>
-
   </section>
 
-  <!-- DEMO PUBBLICA -->
   <section class="project-section demo-section">
-
-    <h2>Informazioni sulla demo</h2>
-
+    <h2>Come provare LABTV</h2>
     <p>
-      LABTV è un progetto dimostrativo
-      realizzato a scopo didattico e di portfolio.
-
-      La registrazione pubblica è disabilitata
-      e per testare le funzionalità viene
-      utilizzato un account dimostrativo.
+      La demo pubblica ospita catalogo e libreria. La registrazione è disabilitata e l'account
+      dimostrativo condivide la libreria tra chi lo utilizza. Gli acquisti sono simulati.
     </p>
-
-    <p>
-      Gli acquisti e le restituzioni sono
-      simulati e non prevedono transazioni
-      economiche reali.
-
-      I dati della libreria dell'account demo
-      sono condivisi tra gli utenti che
-      utilizzano le stesse credenziali.
-    </p>
-
     <div class="hosting-notice">
-
-      <h3>⏳ Nota sul servizio di hosting gratuito</h3>
-
+      <h3>Avvio del profilo AI locale</h3>
       <p>
-        Il backend di LABTV è ospitato su
-        Render Free, un servizio gratuito
-        che può sospendere temporaneamente
-        l'applicazione dopo un periodo
-        di inattività.
-
-        Per questo motivo, il primo accesso
-        o la prima richiesta API potrebbero
-        richiedere un minuto o più,
-        mentre il server viene riattivato.
-
-        Le richieste successive sono
-        generalmente più veloci.
+        Installa Node.js 24, Python 3.12 e Ollama con <code>qwen2.5:0.5b</code> e
+        <code>nomic-embed-text</code>. Imposta <code>TMDB_API_KEY</code> nel file locale
+        <code>.env</code>, poi avvia il proxy con <code>npm run start:tmdb</code>, FastAPI con
+        Uvicorn e Angular con <code>npm run start:demo</code>. I comandi completi e le variabili
+        Spring Boot sono nel README del repository.
       </p>
-
     </div>
-
   </section>
 
-  <!-- GITHUB -->
   <section class="project-footer">
-
     <h2>Esplora il codice sorgente</h2>
-
     <p>
-      Il codice del progetto è disponibile
-      su GitHub in due repository separati:
-      uno dedicato al frontend Angular
-      e uno al backend Spring Boot.
-
-      Puoi consultarli per approfondire
-      la struttura, le tecnologie e
-      le soluzioni implementate.
+      Il repository frontend contiene Angular, il proxy TMDB e il microservizio Python.
+      Il repository backend contiene le API Java per autenticazione e libreria.
     </p>
-
     <div class="project-actions">
-
-      <a
-        href="https://github.com/fucilidanilo-rgb/labtv"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="project-button primary">
-        Repository Frontend ↗
-      </a>
-
-      <a
-        href="https://github.com/fucilidanilo-rgb/labtv-backend"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="project-button secondary">
-        Repository Backend ↗
-      </a>
-
+      <a href="https://github.com/fucilidanilo-rgb/labtv#readme" target="_blank" rel="noopener noreferrer"
+        class="project-button primary">README e codice frontend ↗</a>
+      <a href="https://github.com/fucilidanilo-rgb/labtv-backend" target="_blank" rel="noopener noreferrer"
+        class="project-button secondary">Repository Backend ↗</a>
     </div>
-
   </section>
 
 </div>
